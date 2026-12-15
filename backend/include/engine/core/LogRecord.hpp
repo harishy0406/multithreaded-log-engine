@@ -43,6 +43,12 @@ struct LogRecord {
     std::string raw_line;
     bool is_malformed = false;
     uint32_t thread_id = 0;
+    std::string thread_name;
 };
+
+inline std::string logRecordToString(const LogRecord& record) {
+    std::string level_str = logLevelToString(record.level);
+    return "[" + level_str + "] [" + record.thread_name + ":" + std::to_string(record.thread_id) + "] " + record.timestamp + " " + record.source + ": " + record.message;
+}
 
 #endif // LOG_RECORD_HPP
